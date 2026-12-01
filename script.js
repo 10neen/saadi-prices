@@ -1,23 +1,23 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // التأكد من تحميل البيانات وعرضها
     if (window.storeData) {
         const dateBadge = document.getElementById("priceDateBadge");
-        if (dateBadge) {
+        if (dateBadge && storeData.updateDate) {
             dateBadge.innerText = `📅 تحديث الأسعار لشهر: ${storeData.updateDate}`;
         }
 
         const container = document.getElementById("pricesContainer");
-        if (container) {
+        if (container && Array.isArray(storeData.items)) {
             container.innerHTML = "";
             storeData.items.forEach(item => {
                 const card = document.createElement("div");
                 card.className = "price-card";
+                const noteHtml = item.note ? `<span class="item-note">${item.note}</span>` : "";
                 card.innerHTML = `
                     <div class="item-info">
-                        <span class="item-name">${item.name}</span>
-                        <span class="item-note">${item.note}</span>
+                        <span class="item-name">${item.name || ""}</span>
+                        ${noteHtml}
                     </div>
-                    <div class="item-price">${item.price}</div>
+                    <div class="item-price">${item.price || ""}</div>
                 `;
                 container.appendChild(card);
             });
